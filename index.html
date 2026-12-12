@@ -134,20 +134,24 @@
         </header>
 
         <!-- ========================================== -->
-        <!-- BARRA DE NAVEGACIÓN SUPERIOR (3 PESTAÑAS)  -->
+        <!-- BARRA DE NAVEGACIÓN SUPERIOR (4 PESTAÑAS)  -->
         <!-- ========================================== -->
-        <nav class="shrink-0 bg-[#161320] border-y border-white/10 px-4 md:px-6 py-1.5 grid grid-cols-3 gap-2 z-20">
+        <nav class="shrink-0 bg-[#161320] border-y border-white/10 px-2 md:px-6 py-1.5 grid grid-cols-4 gap-1.5 md:gap-2 z-20">
             <button onclick="switchTab('inicio')" id="nav-inicio" class="nav-btn active flex items-center justify-center gap-1.5 py-2 rounded-xl bg-brand-yellow/15 text-brand-yellow transition">
                 <i class="fas fa-house text-sm"></i>
-                <span class="text-sm font-extrabold">Inicio</span>
+                <span class="text-[13px] md:text-sm font-extrabold">Inicio</span>
             </button>
             <button onclick="switchTab('buzon')" id="nav-buzon" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-xl text-brand-yellow transition">
                 <i class="fas fa-envelope-open-text text-sm"></i>
-                <span class="text-sm font-bold">Buzón</span>
+                <span class="text-[13px] md:text-sm font-bold">Buzón</span>
+            </button>
+            <button onclick="switchTab('ofertas')" id="nav-ofertas" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-xl text-brand-yellow transition">
+                <i class="fas fa-tag text-sm"></i>
+                <span class="text-[13px] md:text-sm font-bold">Ofertas</span>
             </button>
             <button onclick="switchTab('jugar')" id="nav-jugar" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-xl text-brand-yellow transition">
                 <i class="fas fa-gamepad text-sm"></i>
-                <span class="text-sm font-bold">Jugar</span>
+                <span class="text-[13px] md:text-sm font-bold">Jugar</span>
             </button>
         </nav>
 
@@ -396,8 +400,60 @@
                 </div>
             </section>
 
+
             <!-- ========================================== -->
-            <!-- PESTAÑA 3: JUGAR (3 MINIJUEGOS GODINES)    -->
+            <!-- PESTAÑA: OFERTAS (MERCADO LIBRE / WHATSAPP) -->
+            <!-- Canal de WhatsApp enlazado en              -->
+            <!-- OFERTAS_WHATSAPP_URL (buscar en el JS).    -->
+            <!-- ========================================== -->
+            <section id="tab-ofertas" class="tab-content space-y-4">
+                <div class="bg-brand-card p-5 rounded-2xl border border-white/10 space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-brand-yellow/20 text-brand-yellow text-[11px] font-extrabold uppercase tracking-wider">Mercado Libre</span>
+                            <h2 class="text-xl font-black text-white mt-1.5">Ofertas para sobrevivir la quincena</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Descuentos que sí valen la pena, publicados en nuestro canal de WhatsApp para que los veas en cuanto salgan.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-brand-purple/40 text-brand-yellow flex items-center justify-center shrink-0">
+                            <i class="fas fa-tag text-xl"></i>
+                        </div>
+                    </div>
+
+                    <div class="post-it p-4 rounded-2xl text-gray-900">
+                        <div class="font-handwriting text-3xl font-bold leading-none mb-1">Sin grupo ruidoso</div>
+                        <p class="text-sm font-bold text-gray-800">Es un canal: solo nosotros publicamos las ofertas. Nada de 200 mensajes de desconocidos a las 3 AM.</p>
+                    </div>
+
+                    <button onclick="openOfertasWhatsApp()" class="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5B] text-gray-900 font-black text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span>Unirme al canal de WhatsApp</span>
+                    </button>
+
+                    <div class="space-y-2">
+                        <h3 class="text-sm font-extrabold text-white">¿Cómo funciona?</h3>
+                        <ol class="space-y-1.5 text-sm text-gray-200 leading-snug">
+                            <li class="flex gap-2"><span class="shrink-0 w-5 h-5 rounded-full bg-brand-yellow text-gray-900 text-xs font-black flex items-center justify-center">1</span><span>Únete al canal de WhatsApp.</span></li>
+                            <li class="flex gap-2"><span class="shrink-0 w-5 h-5 rounded-full bg-brand-yellow text-gray-900 text-xs font-black flex items-center justify-center">2</span><span>Revisa las ofertas que publiquemos ahí.</span></li>
+                            <li class="flex gap-2"><span class="shrink-0 w-5 h-5 rounded-full bg-brand-yellow text-gray-900 text-xs font-black flex items-center justify-center">3</span><span>Compra en Mercado Libre desde el enlace de cada producto.</span></li>
+                        </ol>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="text-sm font-extrabold text-white">Lo que vas a encontrar</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold">Para tu escritorio</span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold">Tecnología</span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold">Hogar</span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold">Cuidado personal</span>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] leading-relaxed text-gray-400 border-t border-white/10 pt-3">Transparencia: algunos enlaces son de afiliado de Mercado Libre. Si compras desde ahí, podemos recibir una comisión sin costo extra para ti. Los precios, descuentos y la disponibilidad los define Mercado Libre y pueden cambiar o agotarse.</p>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA 4: JUGAR (3 MINIJUEGOS GODINES)    -->
             <!-- ========================================== -->
             <section id="tab-jugar" class="tab-content h-full">
                 <div class="flex flex-col h-full">
@@ -977,6 +1033,23 @@
             "Inicio": "Home",
             "Buzón": "Mailbox",
             "Jugar": "Play",
+            "Ofertas": "Deals",
+            "Ofertas para sobrevivir la quincena": "Deals to survive until payday",
+            "Descuentos que sí valen la pena, publicados en nuestro canal de WhatsApp para que los veas en cuanto salgan.": "Discounts that are actually worth it, posted on our WhatsApp channel so you see them as soon as they drop.",
+            "Sin grupo ruidoso": "No noisy group chat",
+            "Es un canal: solo nosotros publicamos las ofertas. Nada de 200 mensajes de desconocidos a las 3 AM.": "It's a channel: only we post the deals. No 200 messages from strangers at 3 AM.",
+            "Unirme al canal de WhatsApp": "Join the WhatsApp channel",
+            "¿Cómo funciona?": "How does it work?",
+            "Únete al canal de WhatsApp.": "Join the WhatsApp channel.",
+            "Revisa las ofertas que publiquemos ahí.": "Check the deals we post there.",
+            "Compra en Mercado Libre desde el enlace de cada producto.": "Buy on Mercado Libre from each product's link.",
+            "Lo que vas a encontrar": "What you'll find",
+            "Para tu escritorio": "For your desk",
+            "Tecnología": "Tech",
+            "Hogar": "Home",
+            "Cuidado personal": "Personal care",
+            "Transparencia: algunos enlaces son de afiliado de Mercado Libre. Si compras desde ahí, podemos recibir una comisión sin costo extra para ti. Los precios, descuentos y la disponibilidad los define Mercado Libre y pueden cambiar o agotarse.": "Transparency: some links are Mercado Libre affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Prices, discounts and availability are set by Mercado Libre and may change or sell out.",
+            "Falta pegar el enlace del canal": "Channel link not added yet",
             "Notificaciones": "Notifications",
             "Podcast Oficial": "Official Podcast",
             "Escucha todos nuestros episodios": "Listen to all our episodes",
@@ -1502,6 +1575,25 @@
             const panel = document.getElementById('notif-panel');
             if (panel) panel.classList.add('hidden');
         }
+
+
+        /* ==========================================
+           OFERTAS: CANAL DE WHATSAPP
+           PEGAR AQUÍ el enlace del canal, ej.:
+           "https://whatsapp.com/channel/0029Va..."
+           Mientras esté vacío, el botón avisa que
+           falta el enlace.
+           ========================================== */
+        const OFERTAS_WHATSAPP_URL = "https://whatsapp.com/channel/0029VbA29Hu3QxS71QoAQp0L";
+
+        function openOfertasWhatsApp() {
+            if (!OFERTAS_WHATSAPP_URL) {
+                showToast('Falta pegar el enlace del canal');
+                return;
+            }
+            window.open(OFERTAS_WHATSAPP_URL, '_blank', 'noopener');
+        }
+
 
         function switchTab(tabId) {
             closeNotificationsPanel();

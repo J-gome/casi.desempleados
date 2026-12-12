@@ -4,7 +4,7 @@
    - El buzón sin conexión guarda la historia y la envía sola al volver la red.
    IMPORTANTE: al cambiar este archivo, sube el número de CACHE_NAME
    para que los teléfonos actualicen su copia guardada. */
-const CACHE_NAME = 'casi-desempleados-v1';
+const CACHE_NAME = 'casi-desempleados-v2';
 const GOOGLE_FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdJfJ6zFq1rqkDVODo2Se8uhXiMT2bGeLcEkhU7Xt9pDcX-OQ/formResponse';
 
 self.addEventListener('install', (event) => {
