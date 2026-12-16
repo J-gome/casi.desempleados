@@ -102,6 +102,183 @@
             padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
         }
     </style>
+
+<style id="rediseno-2026">
+/* Rediseño local 16 dic 2026: estilo oscuro morado/amarillo de la referencia 1,
+   distribución de la referencia 2 (sin columna lateral en tableta). */
+body{
+  background:
+    radial-gradient(900px 520px at 15% -10%, rgba(94,35,121,.55), transparent 60%),
+    radial-gradient(800px 500px at 90% 110%, rgba(27,108,138,.35), transparent 60%),
+    #0B0912;
+}
+#app-shell{
+  background:linear-gradient(180deg,#14101F 0%,#100E17 45%,#0D0B14 100%);
+}
+header{
+  background:linear-gradient(180deg,rgba(94,35,121,.28),rgba(20,16,31,0))!important;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+header img{filter:drop-shadow(0 4px 14px rgba(253,224,103,.18));}
+main{scrollbar-width:none;}
+/* Tarjetas: superficie oscura, borde morado suave, radio amplio */
+main .bg-brand-card, main .rounded-2xl{
+  border-radius:1.4rem;
+}
+main .bg-brand-card{
+  background:linear-gradient(160deg,#1D1830,#171423 60%)!important;
+  border-color:rgba(148,97,190,.28)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+/* Navegación: móvil abajo como la referencia, tableta arriba sin columna */
+#app-shell{display:flex;flex-direction:column;}
+header{order:1} main{order:2} nav{order:3}
+nav{
+  background:rgba(18,15,28,.96)!important;
+  border-top:1px solid rgba(255,255,255,.09)!important;
+  border-bottom:none!important;
+  padding-bottom:max(.45rem,env(safe-area-inset-bottom))!important;
+}
+.nav-btn{flex-direction:column;gap:2px!important;border-radius:1rem!important;color:#A79FC0!important;padding-top:.5rem!important;padding-bottom:.45rem!important}
+.nav-btn i{font-size:1.05rem!important}
+.nav-btn span{font-size:.68rem!important;letter-spacing:.02em}
+.nav-btn[class*="bg-brand-yellow"]{
+  background:rgba(253,224,103,.14)!important;color:#fde067!important;
+  box-shadow:inset 0 0 0 1px rgba(253,224,103,.35);
+}
+/* Onda decorativa del episodio */
+.ep-wave{
+  height:34px;margin-top:14px;border-radius:10px;opacity:.9;
+  background:
+    repeating-linear-gradient(90deg,#8B4FB8 0 3px,transparent 3px 8px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%,#000 72%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 28%,#000 72%,transparent 100%);
+  position:relative;overflow:hidden;
+}
+.ep-wave::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0 38%,rgba(253,224,103,.85) 38% 62%,transparent 62%);
+  mix-blend-mode:screen;
+}
+.ep-player{margin-top:10px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#121212}
+.ep-player iframe{display:block;width:100%;height:152px;border:0}
+.ep-player-note{font-size:.68rem;color:#9B94B5;margin-top:6px;line-height:1.35}
+
+@media (min-width:768px){
+  body{padding:1.25rem!important}
+  #app-shell{
+    max-width:1120px!important;width:100%!important;
+    height:94dvh!important;max-height:1020px!important;
+    border-radius:2rem!important;border:1px solid rgba(148,97,190,.35)!important;
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(26,22,38,.65),0 0 90px rgba(94,35,121,.35)!important;
+  }
+  header{padding-left:2rem!important;padding-right:2rem!important}
+  header img{height:3.9rem!important}
+  /* Tableta: pestañas arriba, sin columna lateral */
+  nav{order:2;padding:.35rem 2rem 0!important;background:transparent!important;border-top:none!important;border-bottom:1px solid rgba(255,255,255,.08)!important;display:flex!important;gap:1.6rem!important}
+  main{order:3;padding:1.6rem 2rem 2.2rem!important}
+  .nav-btn{flex-direction:row;gap:.45rem!important;background:transparent!important;border-radius:0!important;padding:.7rem .15rem .8rem!important;color:#B9B2CC!important;position:relative}
+  .nav-btn i{font-size:.95rem!important}
+  .nav-btn span{font-size:.82rem!important;text-transform:uppercase;letter-spacing:.08em}
+  .nav-btn[class*="bg-brand-yellow"]{background:transparent!important;color:#fff!important;box-shadow:none}
+  .nav-btn[class*="bg-brand-yellow"]::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:99px;
+    background:linear-gradient(90deg,#8B4FB8,#fde067);
+  }
+  /* Inicio en dos columnas: principal a la izquierda, comunidad a la derecha */
+  #tab-inicio.active{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:1.25rem;align-items:start}
+  #tab-inicio>*{margin-top:0!important}
+  #tab-inicio>*:nth-child(1){grid-column:1;grid-row:1}
+  #tab-inicio>*:nth-child(2){grid-column:1;grid-row:2}
+  #tab-inicio>*:nth-child(3){grid-column:2;grid-row:1}
+  #tab-inicio>*:nth-child(4){grid-column:2;grid-row:2}
+  #tab-inicio>*:nth-child(5){grid-column:2;grid-row:3}
+  #tab-inicio>*:nth-child(6){grid-column:1;grid-row:3}
+  /* Buzón y Ofertas centrados y legibles en tableta */
+  #tab-buzon.active,#tab-ofertas.active{max-width:760px;margin:0 auto;width:100%}
+  #tab-jugar.active{max-width:860px;margin:0 auto;width:100%}
+  main .bg-brand-card{transition:transform .18s ease,border-color .18s ease}
+  main a.bg-brand-card:hover{transform:translateY(-2px);border-color:rgba(253,224,103,.4)!important}
+}
+@media (max-width:767px){
+  #tab-inicio.active{display:block}
+}
+</style>
+
+<style id="rediseno-v2-cristal">
+/* v2: sin onda decorativa; widgets con cristal esmerilado */
+.ep-wave{display:none!important}
+#app-shell{isolation:isolate}
+#app-shell::before,#app-shell::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;
+}
+#app-shell::before{width:420px;height:420px;left:-140px;top:-120px;background:rgba(124,58,180,.55)}
+#app-shell::after{width:380px;height:380px;right:-130px;bottom:-110px;background:rgba(27,108,138,.45)}
+header,nav,main{position:relative;z-index:1}
+header{
+  background:linear-gradient(180deg,rgba(38,28,64,.55),rgba(20,16,31,.25))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+}
+nav{
+  background:rgba(22,18,36,.55)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+}
+/* Cristal esmerilado en widgets/tarjetas */
+main .bg-brand-card,
+#tab-inicio>*:first-child,
+#notif-panel{
+  background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.045) 45%,rgba(94,35,121,.16))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.04)!important;
+}
+#tab-inicio>*:first-child{
+  background:linear-gradient(140deg,rgba(94,35,121,.55),rgba(59,27,84,.38) 55%,rgba(27,108,138,.42))!important;
+}
+main a.bg-brand-card:hover{
+  background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.07) 45%,rgba(94,35,121,.22))!important;
+  border-color:rgba(253,224,103,.45)!important;
+}
+/* Botones de cabecera también en cristal */
+header button{
+  background:rgba(255,255,255,.08)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+/* El reproductor sí tiene función: se queda, con marco de cristal */
+.ep-player{
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15);
+}
+@media (prefers-reduced-transparency: reduce){
+  main .bg-brand-card,#tab-inicio>*:first-child,header,nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#1C1927!important}
+}
+</style>
+
+<style id="rediseno-v3-fix-redes">
+/* v3: corrige sombra cortada y parpadeo de botones de redes al deslizar.
+   Causa: backdrop-filter + sombra exterior dentro del contenedor con scroll.
+   Los botones chicos quedan en cristal sólido (sin desenfoque en vivo);
+   el esmerilado se mantiene en tarjetas grandes, cabecera y navegación. */
+main a.bg-brand-card{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(155deg,rgba(86,52,138,.62),rgba(38,30,66,.72) 55%,rgba(24,20,42,.78))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.05),0 6px 14px rgba(0,0,0,.28)!important;
+  transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:border-color .18s ease,background .18s ease!important;
+}
+main a.bg-brand-card:hover{transform:none!important}
+main a.bg-brand-card:active{transform:scale(.98)!important}
+/* Aire arriba para que ninguna sombra quede pegada al borde del scroll */
+main{padding-top:1.15rem!important;scroll-padding-top:1rem}
+@media (min-width:768px){main{padding-top:1.9rem!important}}
+/* Tarjetas grandes: sombra hacia abajo, sin halo superior que se corte */
+main .bg-brand-card:not(a),#tab-inicio>*:first-child{
+  box-shadow:0 12px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.04)!important;
+  transform:translateZ(0);
+}
+</style>
 </head>
 <body class="text-white min-h-screen flex justify-center items-center md:p-4 lg:p-6">
 
@@ -240,6 +417,10 @@
                             <span>Ver en YouTube</span>
                         </a>
                     </div>
+                    <div class="ep-player">
+                        <iframe id="ep-spotify-embed" title="Reproductor de Spotify del episodio" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/episode/4Xh4yU4bMKaMlJg1cizGSx?utm_source=generator&theme=0"></iframe>
+                    </div>
+                    <p class="ep-player-note">Escúchalo aquí mismo. Si no has iniciado sesión en Spotify, puede reproducir solo una vista previa y pedirte entrar para el episodio completo.</p>
                 </div>
 
                 <!-- Accesos Directos a Redes Oficiales -->
@@ -3072,5 +3253,22 @@
         });
         applyLang(currentLang);
     </script>
+
+<script>
+/* Mantiene el reproductor sincronizado con el enlace del episodio de la tarjeta. */
+(function(){
+  function syncEpisodePlayer(){
+    var link=document.getElementById('ep-spotify');
+    var frame=document.getElementById('ep-spotify-embed');
+    if(!link||!frame) return;
+    var m=(link.getAttribute('href')||'').match(/open\.spotify\.com\/(episode|show)\/([A-Za-z0-9]+)/);
+    if(!m) return;
+    var src='https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?utm_source=generator&theme=0';
+    if(frame.getAttribute('src')!==src) frame.setAttribute('src',src);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',syncEpisodePlayer);
+  else syncEpisodePlayer();
+})();
+</script>
 </body>
 </html>
