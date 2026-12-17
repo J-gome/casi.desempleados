@@ -4,7 +4,7 @@
    - El buzón sin conexión guarda la historia y la envía sola al volver la red.
    IMPORTANTE: al cambiar este archivo, sube el número de CACHE_NAME
    para que los teléfonos actualicen su copia guardada. */
-const CACHE_NAME = 'casi-desempleados-v3';
+const CACHE_NAME = 'casi-desempleados-v4';
 const GOOGLE_FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdJfJ6zFq1rqkDVODo2Se8uhXiMT2bGeLcEkhU7Xt9pDcX-OQ/formResponse';
 
 self.addEventListener('install', (event) => {
@@ -26,6 +26,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const req = event.request;
     if (req.method !== 'GET') return;
+    // El Radar privado y su API nunca se sirven desde la copia guardada:
+    // ambos usuarios deben ver siempre las ofertas y conteos al momento.
+    const ruta = new URL(req.url).pathname;
+    if (ruta === '/radar' || ruta === '/radar.html' || ruta.startsWith('/api/')) return;
 
     // Navegación (el HTML de la app): red primero, copia guardada si no hay red.
     if (req.mode === 'navigate') {
