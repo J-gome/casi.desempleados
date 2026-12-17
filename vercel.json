@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/icon-192.png",
+      "destination": "/api/icon?name=icon-192.png"
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "/api/icon?name=icon-512.png"
+    }
+  ]
+}
