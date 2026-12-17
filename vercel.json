@@ -1,7 +1,0 @@
-{
-  "rewrites": [{ "source": "/radar", "destination": "/radar.html" }],
-  "headers": [
-    { "source": "/radar.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/api/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
-  ]
-}
